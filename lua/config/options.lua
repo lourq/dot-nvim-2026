@@ -43,3 +43,6 @@ opt.completeopt = "menuone,noselect"
 -- Disable swap/backup
 opt.swapfile = false
 opt.backup = false
+
+-- Colorscheme
+vim.cmd.colorscheme("custom")
