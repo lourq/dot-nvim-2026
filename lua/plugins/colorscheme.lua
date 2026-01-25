@@ -1,8 +1,28 @@
+-- Прозрачность по умолчанию включена
+vim.g.transparent_enabled = true
+
+local function toggle_transparency()
+	vim.g.transparent_enabled = not vim.g.transparent_enabled
+	vim.cmd.colorscheme("custom")
+	local status = vim.g.transparent_enabled and "ON" or "OFF"
+	vim.notify("Transparency: " .. status, vim.log.levels.INFO)
+end
+
+-- Устанавливаем custom тему при старте
+vim.api.nvim_create_autocmd("VimEnter", {
+	callback = function()
+		vim.cmd.colorscheme("custom")
+	end,
+})
+
+-- Кимап для переключения прозрачности
+vim.keymap.set("n", "<leader>ut", toggle_transparency, { desc = "Toggle transparency" })
+
 return {
 	{
 		"catppuccin/nvim",
 		name = "catppuccin",
-		priority = 1000,
+		lazy = true,
 		opts = {
 			flavour = "mocha",
 			integrations = {
@@ -13,10 +33,7 @@ return {
 				telescope = { enabled = true },
 			},
 		},
-		config = function(_, opts)
-			require("catppuccin").setup(opts)
-		end,
 	},
-	{ "nyoom-engineering/oxocarbon.nvim" },
-	{ "nikolvs/vim-sunbather" },
+	{ "nyoom-engineering/oxocarbon.nvim", lazy = true },
+	{ "nikolvs/vim-sunbather", lazy = true },
 }

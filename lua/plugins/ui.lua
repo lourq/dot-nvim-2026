@@ -46,7 +46,7 @@ return {
 				sections = {
 					{
 						section = "terminal",
-						cmd = "chafa ~/.config/nvim/assets/logo.jpg --format symbols --symbols vhalf --size 60x17 --stretch",
+						cmd = "chafa --format=symbols --symbols=block --work=9 --size=60x17 ~/.config/nvim/assets/logo.jpg",
 						height = 17,
 						padding = 1,
 					},

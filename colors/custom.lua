@@ -6,30 +6,39 @@ end
 vim.o.termguicolors = true
 vim.g.colors_name = "custom"
 
+-- Прозрачность (по умолчанию включена)
+if vim.g.transparent_enabled == nil then
+	vim.g.transparent_enabled = true
+end
+
 local hi = function(name, opts)
 	vim.api.nvim_set_hl(0, name, opts)
 end
 
+local bg = vim.g.transparent_enabled and "NONE" or "#0f0f0f"
+local bg_float = vim.g.transparent_enabled and "NONE" or "#1a1a1a"
+local bg_cursor = vim.g.transparent_enabled and "NONE" or "#1a1a1a"
+
 -- Editor
-hi("Normal", { fg = "#ffffff", bg = "#0f0f0f" })
-hi("NormalFloat", { fg = "#ffffff", bg = "#1a1a1a" })
-hi("FloatBorder", { fg = "#444444", bg = "#1a1a1a" })
-hi("CursorLine", { bg = "#1a1a1a" })
+hi("Normal", { fg = "#ffffff", bg = bg })
+hi("NormalFloat", { fg = "#ffffff", bg = bg_float })
+hi("FloatBorder", { fg = "#444444", bg = bg_float })
+hi("CursorLine", { bg = bg_cursor })
 hi("CursorLineNr", { fg = "#f7a0d3" })
 hi("LineNr", { fg = "#444444" })
 hi("Visual", { bg = "#3d2a35" })
 hi("Search", { fg = "#0f0f0f", bg = "#f7a0d3" })
 hi("IncSearch", { fg = "#0f0f0f", bg = "#a27ae3" })
-hi("CursorColumn", { bg = "#1a1a1a" })
+hi("CursorColumn", { bg = bg_cursor })
 hi("ColorColumn", { bg = "#1a1a1a" })
-hi("SignColumn", { fg = "#444444", bg = "#0f0f0f" })
+hi("SignColumn", { fg = "#444444", bg = bg })
 hi("EndOfBuffer", { fg = "#0f0f0f" })
 hi("MatchParen", { fg = "#f7a0d3", bold = true })
 hi("NonText", { fg = "#363636" })
 hi("SpecialKey", { fg = "#363636" })
 hi("Whitespace", { fg = "#363636" })
 hi("Folded", { fg = "#808080", bg = "#1a1a1a" })
-hi("FoldColumn", { fg = "#444444", bg = "#0f0f0f" })
+hi("FoldColumn", { fg = "#444444", bg = bg })
 hi("Conceal", { fg = "#808080" })
 hi("Directory", { fg = "#a27ae3" })
 hi("Title", { fg = "#a27ae3", bold = true })
@@ -206,11 +215,11 @@ hi("PmenuSbar", { bg = "#363636" })
 hi("PmenuThumb", { bg = "#555555" })
 
 hi("TabLine", { fg = "#ffffff", bg = "#363636" })
-hi("TabLineFill", { bg = "#0f0f0f" })
-hi("TabLineSel", { fg = "#a27ae3", bg = "#0f0f0f" })
+hi("TabLineFill", { bg = bg })
+hi("TabLineSel", { fg = "#a27ae3", bg = bg })
 
-hi("StatusLine", { fg = "#ffffff", bg = "#0f0f0f" })
-hi("StatusLineNC", { fg = "#808080", bg = "#0f0f0f" })
+hi("StatusLine", { fg = "#ffffff", bg = bg })
+hi("StatusLineNC", { fg = "#808080", bg = bg })
 
 hi("WinSeparator", { fg = "#444444" })
 hi("VertSplit", { fg = "#444444" })
@@ -222,10 +231,10 @@ hi("TelescopeResultsBorder", { fg = "#444444" })
 hi("TelescopePreviewBorder", { fg = "#444444" })
 hi("TelescopeSelection", { bg = "#363636" })
 hi("TelescopeMatching", { fg = "#f7a0d3", bold = true })
-hi("TelescopeNormal", { fg = "#c9d1d9", bg = "#0f0f0f" })
-hi("TelescopePromptNormal", { fg = "#ffffff", bg = "#0f0f0f" })
-hi("TelescopeResultsNormal", { fg = "#c9d1d9", bg = "#0f0f0f" })
-hi("TelescopePreviewNormal", { fg = "#c9d1d9", bg = "#0f0f0f" })
+hi("TelescopeNormal", { fg = "#c9d1d9", bg = bg })
+hi("TelescopePromptNormal", { fg = "#ffffff", bg = bg })
+hi("TelescopeResultsNormal", { fg = "#c9d1d9", bg = bg })
+hi("TelescopePreviewNormal", { fg = "#c9d1d9", bg = bg })
 
 -- WhichKey
 hi("WhichKey", { fg = "#a27ae3" })
@@ -234,7 +243,7 @@ hi("WhichKeyDesc", { fg = "#c9d1d9" })
 hi("WhichKeySeparator", { fg = "#444444" })
 
 -- Trouble
-hi("TroubleNormal", { fg = "#c9d1d9", bg = "#0f0f0f" })
+hi("TroubleNormal", { fg = "#c9d1d9", bg = bg })
 
 -- Dashboard
 hi("SnacksDashboardHeader", { fg = "#a27ae3" })
