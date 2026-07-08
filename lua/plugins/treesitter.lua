@@ -24,6 +24,7 @@ return {
 				"vim",
 				"vimdoc",
 				"yaml",
+        "go"
 			},
 			auto_install = true,
 			highlight = { enable = true },

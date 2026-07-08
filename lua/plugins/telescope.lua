@@ -24,8 +24,8 @@ return {
 		},
 		opts = {
 			defaults = {
-				prompt_prefix = " ",
-				selection_caret = " ",
+				prompt_prefix = "􀊫 ",
+				selection_caret = "􀄫 ",
 				mappings = {
 					i = {
 						["<C-j>"] = "move_selection_next",

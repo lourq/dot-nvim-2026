@@ -4,18 +4,17 @@ return {
 		cmd = "Copilot",
 		build = ":Copilot auth",
 		event = "InsertEnter",
+		dependencies = {
+			{
+				"zbirenbaum/copilot-cmp",
+				config = function()
+					require("copilot_cmp").setup()
+				end,
+			},
+		},
 		opts = {
 			suggestion = {
-				enabled = true,
-				auto_trigger = true,
-				keymap = {
-					accept = "<C-y>",
-					accept_word = "<C-Right>",
-					accept_line = "<C-Down>",
-					next = "<C-j>",
-					prev = "<C-k>",
-					dismiss = "<C-x>",
-				},
+				enabled = false,
 			},
 			panel = { enabled = false },
 			filetypes = {

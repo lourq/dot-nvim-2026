@@ -10,10 +10,11 @@ return {
 		config = function()
 			-- Diagnostic signs
 			local signs = {
-				Error = "🦑",
-				Warn = "🌻",
-				Hint = "🐌",
-				Info = "💡",
+				Error = "􀙦",
+				Warn = "􀑋",
+				Hint = "􀟆",
+				Info = "􀀀",
+        Empty = "",
 			}
 			for type, icon in pairs(signs) do
 				local hl = "DiagnosticSign" .. type
@@ -26,20 +27,20 @@ return {
 					spacing = 4,
 					prefix = function(diagnostic)
 						local icons = {
-							[vim.diagnostic.severity.ERROR] = " ",
-							[vim.diagnostic.severity.WARN] = "🌻",
-							[vim.diagnostic.severity.HINT] = "🐌",
-							[vim.diagnostic.severity.INFO] = "💡",
+							[vim.diagnostic.severity.ERROR] = signs.Empty,
+							[vim.diagnostic.severity.WARN] = signs.Empty,
+							[vim.diagnostic.severity.HINT] = signs.Empty,
+							[vim.diagnostic.severity.INFO] = signs.Empty,
 						}
 						return icons[diagnostic.severity] or "●"
 					end,
 				},
 				signs = {
 					text = {
-						[vim.diagnostic.severity.ERROR] = "🦑",
-						[vim.diagnostic.severity.WARN] = "",
-						[vim.diagnostic.severity.HINT] = "",
-						[vim.diagnostic.severity.INFO] = "",
+						[vim.diagnostic.severity.ERROR] = signs.Error,
+						[vim.diagnostic.severity.WARN] = signs.Warn,
+						[vim.diagnostic.severity.HINT] = signs.Empty,
+						[vim.diagnostic.severity.INFO] = signs.Empty,
 					},
 				},
 				underline = true,

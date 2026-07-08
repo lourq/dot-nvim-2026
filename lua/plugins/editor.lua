@@ -58,7 +58,7 @@ return {
 		main = "ibl",
 		event = { "BufReadPost", "BufNewFile" },
 		opts = {
-			indent = { char = "│" },
+			indent = { char = "┃" },
 			scope = { enabled = false },
 		},
 	},

@@ -38,6 +38,16 @@ map("n", "<leader>qq", "<cmd>qa<CR>", { desc = "Quit all" })
 -- Better paste (don't overwrite register)
 map("x", "p", '"_dP')
 
+-- Toggle word wrap like VS Code
+local function toggle_word_wrap()
+	local enabled = not vim.wo.wrap
+	vim.wo.wrap = enabled
+	vim.wo.linebreak = enabled
+	vim.wo.breakindent = enabled
+end
+
+map("n", "<leader>uz", toggle_word_wrap, { desc = "Toggle word wrap" })
+
 -- Keep cursor centered
 map("n", "<C-d>", "<C-d>zz")
 map("n", "<C-u>", "<C-u>zz")
