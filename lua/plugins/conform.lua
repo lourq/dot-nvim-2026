@@ -7,7 +7,7 @@ return {
       {
         "<leader>cf",
         function()
-          require("conform").format({ async = true, lsp_fallback = true })
+          require("conform").format({ async = true, lsp_format = "fallback" })
         end,
         mode = "",
         desc = "Format buffer",
@@ -28,12 +28,17 @@ return {
         jsonc = { "prettierd", "prettier", stop_after_first = true },
         yaml = { "prettierd", "prettier", stop_after_first = true },
         markdown = { "prettierd", "prettier", stop_after_first = true },
-        go = { "gofmt", "goimports" },
+        go = { "goimports" },
         rust = { "rustfmt" },
       },
       default_format_opts = {
-        lsp_fallback = true,
+        lsp_format = "fallback",
       },
+      format_on_save = function(bufnr)
+        if vim.bo[bufnr].filetype == "go" then
+          return { timeout_ms = 1000, lsp_format = "fallback" }
+        end
+      end,
       notify_on_error = true,
     },
     init = function()

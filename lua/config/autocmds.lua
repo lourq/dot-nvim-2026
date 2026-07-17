@@ -51,6 +51,32 @@ autocmd("BufWritePre", {
 	end,
 })
 
+-- Organize Go imports before saving
+autocmd("BufWritePre", {
+	group = augroup("go_organize_imports", { clear = true }),
+	pattern = "*.go",
+	callback = function(event)
+		local clients = vim.lsp.get_clients({ bufnr = event.buf, name = "gopls" })
+		if vim.tbl_isempty(clients) then
+			return
+		end
+
+		local client = clients[1]
+		local params = vim.lsp.util.make_range_params(0, client.offset_encoding)
+		params.context = { only = { "source.organizeImports" }, diagnostics = {} }
+
+		local result = vim.lsp.buf_request_sync(event.buf, "textDocument/codeAction", params, 1000)
+		for client_id, response in pairs(result or {}) do
+			for _, action in ipairs(response.result or {}) do
+				if action.edit then
+					local action_client = vim.lsp.get_client_by_id(client_id)
+					vim.lsp.util.apply_workspace_edit(action.edit, action_client and action_client.offset_encoding or "utf-16")
+				end
+			end
+		end
+	end,
+})
+
 -- Markdown settings (for Obsidian)
 autocmd("FileType", {
 	group = augroup("markdown_settings", { clear = true }),

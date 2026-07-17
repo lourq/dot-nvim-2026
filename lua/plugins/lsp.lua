@@ -96,6 +96,7 @@ return {
 		opts = {
 			ensure_installed = {
 				"lua_ls",
+				"gopls",
 			},
 			automatic_installation = true,
 			handlers = {
