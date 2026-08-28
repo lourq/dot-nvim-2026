@@ -1,16 +1,17 @@
 -- Прозрачность по умолчанию включена
-vim.g.transparent_enabled = true
+vim.g.transparent_enabled = false
 
 local function toggle_transparency()
-  if vim.g.colors_name ~= "custom" then
+  local supported = { custom = true, ["vscode-dark"] = true }
+  if not supported[vim.g.colors_name] then
     vim.notify("Current colorscheme does not support transparency toggle.", vim.log.levels.WARN)
     return
   end
   local current_scheme = vim.g.colors_name or "custom"
-	vim.g.transparent_enabled = not vim.g.transparent_enabled
-	vim.cmd.colorscheme(current_scheme)
-	local status = vim.g.transparent_enabled and "ON" or "OFF"
-	vim.notify("Transparency: " .. status, vim.log.levels.INFO)
+  vim.g.transparent_enabled = not vim.g.transparent_enabled
+  vim.cmd.colorscheme(current_scheme)
+  local status = vim.g.transparent_enabled and "ON" or "OFF"
+  vim.notify("Transparency: " .. status, vim.log.levels.INFO)
 end
 
 -- Кимап для переключения прозрачности
@@ -39,14 +40,18 @@ return {
   {
     "Mofiqul/vscode.nvim",
     name = "vscode",
-    lazy = false,
+    lazy = false
   },
   {
     "bluz71/vim-moonfly-colors",
     name = "moonfly",
-    lazy = false,
-    config = function()
-      vim.cmd.colorscheme("moonfly")
-    end,
+    lazy = false
   },
+  {
+    "rose-pine/neovim",
+    name = "rose-pine",
+    -- config = function()
+    --   vim.cmd("colorscheme rose-pine")
+    -- end
+  }
 }

@@ -23,19 +23,19 @@ return {
     -- Optional, default tags to add to each new daily note created.
 			default_tags = { "daily-notes" },
     -- Optional, if you want to automatically insert a template from your template directory like 'daily.md'
-			-- template = "daily.md",
+			template = "daily.md",
 		},
 		completion = {
 			nvim_cmp = true,
 			min_chars = 2,
 		},
 		new_notes_location = "current_dir",
-		-- templates = {
-		-- 	folder = "~/vaults/templates",
-		-- 	date_format = "%Y-%m-%d",
-		-- 	time_format = "%H:%M",
-		-- 	substitutions = {},
-		-- },
+		templates = {
+			folder = "~/vaults/templates",
+			date_format = "%Y-%m-%d",
+			time_format = "%H:%M",
+			substitutions = {},
+		},
 		wiki_link_func = function(opts)
 			return string.format("[[%s]]", opts.path)
 		end,
